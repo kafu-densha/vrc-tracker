@@ -58,7 +58,7 @@ Future<events.Events> getEventList(DateTime date) async {
   var utcDate = "${date.addDays(-1).format("yyyy-MM-dd")}T00:00:00Z";
 
   // var response = await Requests.get(
-  //     "https://www.robotevents.com/api/v2/events?season[]=173&start=$utcDate&per_page=1000",
+  //     "https://events.vex.com/api/v2/events?season[]=173&start=$utcDate&per_page=1000",
   //     headers: headers);
   var response = await Requests.get(
       "https://cache.vrctracker.blakehaug.com/eventList?date=$utcDate",
@@ -103,7 +103,7 @@ Future<events.Event> getEventDetails(String eventId) async {
       var divIndex = i;
       var divId = div.id;
       var divResponse = await Requests.get(
-          "https://www.robotevents.com/api/v2/events/$eventId/divisions/$divId/matches?per_page=250", // events-divisions-matches-divx
+          "https://events.vex.com/api/v2/events/$eventId/divisions/$divId/matches?per_page=250", // events-divisions-matches-divx
           headers: headers);
       var divDecoded = division.Div.fromJson(jsonDecode(divResponse.body));
 
@@ -111,7 +111,7 @@ Future<events.Event> getEventDetails(String eventId) async {
       // New two page logic
       if (divDecoded.meta!.total! > 250) {
         var divResponse2 = await Requests.get(
-            "https://www.robotevents.com/api/v2/events/$eventId/divisions/$divId/matches?per_page=250&page=2", // events-divisions-matches-divx
+            "https://events.vex.com/api/v2/events/$eventId/divisions/$divId/matches?per_page=250&page=2", // events-divisions-matches-divx
             headers: headers);
         divDecoded2 = division.Div.fromJson(jsonDecode(divResponse2.body));
       }
@@ -126,7 +126,7 @@ Future<events.Event> getEventDetails(String eventId) async {
       decoded.divisions![divIndex].order = i;
 
       var rankingsResponse = await Requests.get(
-          "https://www.robotevents.com/api/v2/events/$eventId/divisions/$divId/rankings?per_page=1000", // events-divisions-rankings-divx
+          "https://events.vex.com/api/v2/events/$eventId/divisions/$divId/rankings?per_page=1000", // events-divisions-rankings-divx
           headers: headers);
 
       var rankingsDecoded = Rankings.fromJson(jsonDecode(rankingsResponse.body));
@@ -160,7 +160,7 @@ Future<List> getTeamDetails(String teamId, String compId) async {
   var decoded = Team.fromJson(jsonDecode(response.body));
 
   var response2 = await Requests.get(
-      "https://www.robotevents.com/api/v2/teams/$teamId/matches?event[]=$compId&per_page=1000",
+      "https://events.vex.com/api/v2/teams/$teamId/matches?event[]=$compId&per_page=1000",
       headers: headers);
 
   var decoded2 = MatchListByTeam.fromJson(jsonDecode(response2.body));
@@ -219,13 +219,13 @@ class SkillsTotal {
 
 Future<List<SkillsTotal>> getSkills(String compId) async {
   var responseDriver = await Requests.get(
-      "https://www.robotevents.com/api/v2/events/$compId/skills?type=driver&per_page=1000",
+      "https://events.vex.com/api/v2/events/$compId/skills?type=driver&per_page=1000",
       headers: headers);
 
   var decodedDriver = Skills.Skills.fromJson(jsonDecode(responseDriver.body));
 
   var responseProg = await Requests.get(
-      "https://www.robotevents.com/api/v2/events/$compId/skills?type=programming&per_page=1000",
+      "https://events.vex.com/api/v2/events/$compId/skills?type=programming&per_page=1000",
       headers: headers);
 
   var decodedProg = Skills.Skills.fromJson(jsonDecode(responseProg.body));

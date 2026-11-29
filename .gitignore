@@ -60,3 +60,7 @@ vrc-tracker-web
 Mockups
 
 apk_decompile/*
+
+.direnv
+result
+result-*

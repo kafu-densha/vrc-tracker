@@ -11,7 +11,7 @@ let teamList = [];
 function checkPages() {
     let options = {
         method: "GET",
-        url: "https://www.robotevents.com/api/v2/teams?program=1&per_page=250&page=1&sort=team_number",
+        url: "https://events.vex.com/api/v2/teams?program=1&per_page=250&page=1&sort=team_number",
         headers: {
             Accept: "application/json",
             Authorization: `Bearer ${process.env.API_KEY}`,
@@ -34,7 +34,7 @@ async function requests() {
     for (let i = 1; i <= last_page; i++) {
         let options = {
             method: "GET",
-            url: "https://www.robotevents.com/api/v2/teams?program=1&per_page=250&page=" + i + "&sort=team_number",
+            url: "https://events.vex.com/api/v2/teams?program=1&per_page=250&page=" + i + "&sort=team_number",
             headers: {
                 Accept: "application/json",
                 Authorization: `Bearer ${process.env.API_KEY}`,
