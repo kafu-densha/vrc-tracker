@@ -42,7 +42,7 @@
         formatter = treefmtConfig.config.build.wrapper;
         checks.formatting = treefmtConfig.config.build.check self;
 
-        devShells.default = pkgs.mkShell (
+        devShells.default = pkgs.mkShellNoCC (
           let
             androidComposition = pkgs.androidenv.composeAndroidPackages {
               includeNDK = true;
@@ -96,22 +96,28 @@
             JAVA_HOME = "${pkgs.jdk}";
             GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdk}/libexec/android-sdk/build-tools/34.0.0/aapt2";
 
-            packages = with pkgs; [
-              flutter
-              androidSdk
-              jdk
-              firebase-tools
-              wrangler
-              mesa-demos
-              libGL
-              vulkan-loader
-              qemu_kvm
-            ];
+            packages =
+              with pkgs;
+              [
+                flutter
+                androidSdk
+                jdk
+                firebase-tools
+                wrangler
+              ]
+              ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+                mesa-demos
+                libGL
+                vulkan-loader
+                qemu_kvm
+              ];
 
-            LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [
-              pkgs.libGL
-              pkgs.vulkan-loader
-            ];
+            LD_LIBRARY_PATH = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux (
+              pkgs.lib.makeLibraryPath [
+                pkgs.libGL
+                pkgs.vulkan-loader
+              ]
+            );
           }
         );
       }
